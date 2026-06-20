@@ -22,8 +22,9 @@ git -c http.proxy=http://127.0.0.1:10808 -c https.proxy=http://127.0.0.1:10808 <
 
 - 配置库在 `C:\Users\胡文雨\.cc-switch\cc-switch.db`。任何迁移、替换、降级、清理前都要先复制到 `C:\Users\胡文雨\.cc-switch\backups\`。
 - 如果弹窗显示“数据库版本过新（11），当前应用仅支持 10”，这通常不是数据库损坏，而是旧版 CC Switch 正在读取新版数据库。
-- 2026-06-20 的本机状态：`C:\ALL_in_H\CC-SWITCH\CC-Switch-v3.16.0-Windows-Portable\cc-switch.exe` 原本是 v3.16.0，只支持 schema 10；`C:\Users\胡文雨\AppData\Local\Programs\CC Switch\cc-switch.exe` 是 v3.16.3，支持当前 `PRAGMA user_version=11` 的数据库。
-- 桌面、开始菜单、任务栏快捷方式指向安装版路径 `C:\Users\胡文雨\AppData\Local\Programs\CC Switch\cc-switch.exe`。如果再次出现同类弹窗，优先检查是否手动启动了旧便携目录里的 exe。
+- 只保留安装版 CC Switch：`C:\Users\胡文雨\AppData\Local\Programs\CC Switch\cc-switch.exe`。不要在 `C:\ALL_in_H\CC-SWITCH` 里长期保留便携版目录或旧版 zip，避免误启动旧版本。
+- 2026-06-20 的本机状态：旧便携版 v3.16.0 曾只支持 schema 10，导致读取当前 `PRAGMA user_version=11` 的数据库时报错；已清理旧便携版目录和旧 zip，保留安装版 v3.16.3。
+- 桌面、开始菜单、任务栏快捷方式指向安装版路径。若再次出现同类弹窗，优先检查是否有新的旧版 exe 被下载或启动。
 - 修复后应验证：
   - `Get-Item <cc-switch.exe>` 的 `VersionInfo.ProductVersion` 至少为 `3.16.3`。
   - `Get-NetTCPConnection -LocalAddress 127.0.0.1 -LocalPort 15721` 能看到监听进程。

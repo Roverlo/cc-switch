@@ -4,6 +4,30 @@
 
 - 本机执行命令的终端是 PowerShell。
 - 排查配置时不要输出 API key、token、secret、authorization 等敏感值。
+- 编译或测试缺少工具时，先说明缺少什么并询问用户是否需要下载安装；用户同意后再安装。
+
+## Git / GitHub 约定
+
+- 每次代码或文档更新后，检查 Git 状态，提交变更，并推送到用户的 GitHub fork。
+- 当前仓库已有 fork remote：`https://github.com/Roverlo/cc-switch.git`。如果未来在新仓库没有 fork，先创建 fork 再推送。
+- 本机可通过 `127.0.0.1:10808` 访问 GitHub，但 Git 默认不读取用户代理配置。执行 fetch/push 等 GitHub 网络命令时优先显式加代理：
+
+```powershell
+git -c http.proxy=http://127.0.0.1:10808 -c https.proxy=http://127.0.0.1:10808 <command>
+```
+
+- 如果直连 GitHub 出现 `Recv failure: Connection was reset` 或 `Failed to connect to github.com port 443`，改用上面的代理形式重试。
+
+## CC-Switch 安装 / 数据库排查经验
+
+- 配置库在 `C:\Users\胡文雨\.cc-switch\cc-switch.db`。任何迁移、替换、降级、清理前都要先复制到 `C:\Users\胡文雨\.cc-switch\backups\`。
+- 如果弹窗显示“数据库版本过新（11），当前应用仅支持 10”，这通常不是数据库损坏，而是旧版 CC Switch 正在读取新版数据库。
+- 2026-06-20 的本机状态：`C:\ALL_in_H\CC-SWITCH\CC-Switch-v3.16.0-Windows-Portable\cc-switch.exe` 原本是 v3.16.0，只支持 schema 10；`C:\Users\胡文雨\AppData\Local\Programs\CC Switch\cc-switch.exe` 是 v3.16.3，支持当前 `PRAGMA user_version=11` 的数据库。
+- 桌面、开始菜单、任务栏快捷方式指向安装版路径 `C:\Users\胡文雨\AppData\Local\Programs\CC Switch\cc-switch.exe`。如果再次出现同类弹窗，优先检查是否手动启动了旧便携目录里的 exe。
+- 修复后应验证：
+  - `Get-Item <cc-switch.exe>` 的 `VersionInfo.ProductVersion` 至少为 `3.16.3`。
+  - `Get-NetTCPConnection -LocalAddress 127.0.0.1 -LocalPort 15721` 能看到监听进程。
+  - `Invoke-RestMethod http://127.0.0.1:15721/health` 返回 healthy。
 
 ## CC-Switch / Codex 路由排查经验
 

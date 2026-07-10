@@ -1198,7 +1198,7 @@ mod tests {
     }
 
     #[test]
-    fn test_responses_output_config_max_sets_reasoning_xhigh() {
+    fn test_responses_output_config_max_sets_reasoning_max() {
         let input = json!({
             "model": "gpt-5.4",
             "max_tokens": 1024,
@@ -1207,7 +1207,7 @@ mod tests {
         });
 
         let result = anthropic_to_responses(input, None, false, false).unwrap();
-        assert_eq!(result["reasoning"]["effort"], "xhigh");
+        assert_eq!(result["reasoning"]["effort"], "max");
     }
 
     #[test]
